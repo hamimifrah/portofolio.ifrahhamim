@@ -1,5 +1,6 @@
 {
   const k = KONTAK;
+  const EN = document.documentElement.lang === 'en'; // halaman versi Inggris
   const tautan = [
     k.whatsapp && ['WhatsApp +' + k.whatsapp, 'https://wa.me/' + k.whatsapp],
     k.email && [k.email, 'mailto:' + k.email],
@@ -23,25 +24,30 @@
   if (form) form.addEventListener('submit', e => {
     e.preventDefault();
     const nama = form.nama.value.trim(), balas = form.balas.value.trim(), pesan = form.pesan.value.trim();
-    const isi = `Halo Pak Ifrah, saya ${nama}.\n\n${pesan}\n\nKontak saya: ${balas}`;
+    const isi = EN ? `Hello Mr. Ifrah, I am ${nama}.\n\n${pesan}\n\nMy contact: ${balas}`
+      : `Halo Pak Ifrah, saya ${nama}.\n\n${pesan}\n\nKontak saya: ${balas}`;
     const status = document.getElementById('status-form');
     const url = k.whatsapp ? `https://wa.me/${k.whatsapp}?text=${encodeURIComponent(isi)}`
-      : k.email ? `mailto:${k.email}?subject=${encodeURIComponent('Pesan dari ' + nama)}&body=${encodeURIComponent(isi)}` : '';
-    if (!url) { status.textContent = 'Isi nomor WhatsApp atau email di js/config.js agar formulir berfungsi.'; return; }
+      : k.email ? `mailto:${k.email}?subject=${encodeURIComponent((EN ? 'Message from ' : 'Pesan dari ') + nama)}&body=${encodeURIComponent(isi)}` : '';
+    if (!url) { status.textContent = EN ? 'Add a WhatsApp number or email in js/config.js to make this form work.' : 'Isi nomor WhatsApp atau email di js/config.js agar formulir berfungsi.'; return; }
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener';
     document.body.append(a); a.click(); a.remove();
-    status.textContent = k.whatsapp ? 'WhatsApp dibuka di tab baru. Tekan kirim di sana.' : 'Aplikasi email dibuka. Tekan kirim di sana.';
+    status.textContent = EN
+      ? (k.whatsapp ? 'WhatsApp opened in a new tab. Press send there.' : 'Your email app opened. Press send there.')
+      : (k.whatsapp ? 'WhatsApp dibuka di tab baru. Tekan kirim di sana.' : 'Aplikasi email dibuka. Tekan kirim di sana.');
   });
 
   // Tandai menu sesuai bagian yang sedang dibaca
   const menu = [...document.querySelectorAll('.samping a[href^="#"]')];
   if (menu.length) {
+    const bahasa = document.querySelector('.bahasa a'), alamat = bahasa.getAttribute('href');
     const tandai = () => {
       let aktif = menu[0];
       for (const a of menu) if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .45) aktif = a;
       if (innerHeight + scrollY >= document.body.scrollHeight - 80) aktif = menu[menu.length - 1];
       for (const a of menu) a === aktif ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      bahasa.setAttribute('href', alamat + (aktif === menu[0] ? '' : aktif.hash)); // ganti bahasa tanpa kehilangan posisi
     };
     addEventListener('scroll', tandai, { passive: true }); tandai();
   }

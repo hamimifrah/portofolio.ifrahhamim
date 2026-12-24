@@ -29,6 +29,13 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
 .samping a:hover,.samping a[aria-current]{color:var(--merah)}
 .samping a:hover span::before,.samping a:hover span::after,.samping a[aria-current] span::before,.samping a[aria-current] span::after{background:currentColor}
 
+/* Pilihan bahasa IDN / ENG */
+.bahasa{display:inline-flex;flex:none;border:1px solid var(--tinta);font:700 17px/1 var(--judul)}
+.bahasa a,.bahasa b,.samping .bahasa a{display:grid;place-items:center;min-width:42px;min-height:34px;padding:0 9px;font:inherit;text-decoration:none;color:var(--tinta)}
+.bahasa b{background:var(--tinta);color:#fff}
+.bahasa a:hover,.samping .bahasa a:hover{background:var(--merah);color:#fff}
+.samping .bahasa{margin:auto auto 0}
+
 /* Panggung: foto asli 797 px. --u = 1 px foto, sehingga papan CSS selalu pas dengan papan di foto */
 .panggung{container-type:inline-size;width:min(100%,960px);margin:0 auto;padding:0}
 .panggung>*{--u:calc(100cqw/797)}
@@ -119,7 +126,7 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
 .isian input{height:46px}
 .isian textarea{min-height:140px;resize:vertical;display:block}
 .isian ::placeholder{color:#737373}
-.tombol{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 24px;border:0;background:#111;color:#fff;font:700 20px/1 var(--judul);text-decoration:none;cursor:pointer}
+.tombol{display:inline-flex;white-space:nowrap;align-items:center;gap:9px;min-height:46px;padding:0 24px;border:0;background:#111;color:#fff;font:700 20px/1 var(--judul);text-decoration:none;cursor:pointer}
 .tombol:hover{background:var(--merah)}
 .kirim{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap}
 .kirim p{margin:0;flex:1 1 200px;font-size:14px;line-height:1.5}
@@ -130,6 +137,9 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
   .samping{position:sticky;top:0;height:auto;flex-direction:row;justify-content:space-around;gap:0;padding:0 6px;border:0;border-bottom:1px solid #ececec}
   .samping a{font-size:19px;padding:13px 8px;min-height:46px}
   .samping span,.samping small{display:none}
+  .samping{align-items:center}
+  .samping .bahasa{margin:0;font-size:15px}
+  .samping .bahasa a,.samping .bahasa b{min-width:34px;min-height:32px;padding:0 6px}
   html{scroll-padding-top:70px}
 }
 @media(max-width:640px){
@@ -145,6 +155,8 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
 .bilah{max-width:980px;margin:0 auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .bilah>a:first-child{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--tinta);font:700 21px/1 var(--judul);text-decoration:none}
 .bilah>a:first-child:hover{color:var(--merah)}
+.bilah>a:first-child{margin-right:auto}
+.bilah .bahasa a,.bilah .bahasa b{min-height:44px}
 .lembar{max-width:980px;margin:0 auto 26px;background:#fff;border:1px solid #e8e8e8;padding:clamp(24px,6vw,60px)}
 .profil{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;align-items:start}
 .profil>img{width:250px;height:250px;border-radius:50%;border:1px solid #e2e2e2}
@@ -199,6 +211,13 @@ tbody th{color:var(--tinta);font-weight:600}
   .kompetensi{columns:1}
   .bagian{gap:14px;margin-top:52px}
   table{font-size:14px}
+}
+@media(max-width:560px){
+  .pdf{display:none}
+  .bilah{gap:10px}
+  .bilah>a:first-child{font-size:19px}
+  .bilah .tombol{padding:0 13px;font-size:18px;gap:7px}
+  .bilah .bahasa a,.bilah .bahasa b{min-width:36px;padding:0 6px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
