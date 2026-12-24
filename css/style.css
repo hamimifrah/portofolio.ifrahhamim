@@ -187,10 +187,10 @@ summary::-webkit-details-marker{display:none}
 summary:hover{text-decoration:underline}
 details[open] .buka,details:not([open]) .tutup{display:none}
 .latihan{list-style:none;margin:0;padding:0}
-.latihan li{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;padding:14px 0;border-bottom:1px solid #ececec;line-height:1.55}
+.latihan li{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,max-content);gap:28px;padding:14px 0;border-bottom:1px solid #ececec;line-height:1.55}
 .latihan strong{display:block;color:var(--tinta);font-weight:600}
 .latihan span{font-size:15px;color:var(--redup)}
-.latihan span:last-child{text-align:right}
+.latihan li>span{text-align:right;white-space:nowrap}
 table{width:100%;border-collapse:collapse;text-align:left}
 th,td{padding:12px 12px 12px 0;border-bottom:1px solid #ececec;font-weight:400}
 thead th{color:var(--redup);font-size:15px}
@@ -207,7 +207,7 @@ tbody th{color:var(--tinta);font-weight:600}
   .profil{grid-template-columns:minmax(0,1fr);gap:26px}
   .profil>img{width:180px;height:180px}
   .entri header,.latihan li{display:block}
-  .entri time,.entri .kapan,.latihan span:last-child{display:block;text-align:left;margin-top:4px}
+  .entri time,.entri .kapan,.latihan li>span{display:block;text-align:left;margin-top:4px}
   .kompetensi{columns:1}
   .bagian{gap:14px;margin-top:52px}
   table{font-size:14px}
@@ -234,6 +234,6 @@ tbody th{color:var(--tinta);font-weight:600}
   .entri{margin-bottom:16pt}.entri header,.entri .program,.entri .tempat{break-after:avoid}
   .entri .tempat{break-inside:avoid}.entri h3{font-size:16pt}.entri li{margin-bottom:2pt;line-height:1.4;break-inside:avoid}
   .entri time,.entri .kapan,.entri .tempat,.latihan span{font-size:10.5pt}
-  .latihan li{padding:6pt 0;break-inside:avoid;grid-template-columns:minmax(0,1fr) 48mm}
+  .latihan li{padding:6pt 0;break-inside:avoid;grid-template-columns:minmax(0,1fr) minmax(48mm,max-content)}
   details{margin:0}
 }
