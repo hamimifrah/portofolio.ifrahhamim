@@ -34,23 +34,62 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
 .panggung>*{--u:calc(100cqw/797)}
 .foto{position:relative;z-index:1;pointer-events:none;width:100%}
 .foto img{width:100%;height:auto}
-.foto-atas img{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+
+/* ----- Animasi mengintip -----
+   Lapisan dari foto yang sama: kepala, tangan, kertas. Angka --x/--y = posisi piksel di foto, dikurangi 70.
+   Keadaan (sembunyi/muncul) memakai "translate", gerakan halus memakai "transform", jadi keduanya bisa berjalan bersama. */
+.orang,.depan{position:relative;height:calc(var(--u)*430);pointer-events:none}
+.orang{z-index:0}
+.depan{z-index:2;margin-top:calc(var(--u)*-430)}
+.tangan{position:absolute;inset:0}
+.kepala-orang,.tangan img,.depan img{position:absolute;max-width:none;width:calc(var(--u)*var(--w));left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y))}
+.kepala-orang{--w:288;--x:264;--y:66;will-change:translate}
+.wajah{position:relative}.wajah img{width:100%}
+.wajah .pejam{position:absolute;left:12.5%;top:55.7%;width:65.28%;opacity:0}
+.buku.kiri{--w:164;--x:98;--y:240}.buku.kanan{--w:158;--x:558;--y:240}
+.jari.kiri{--w:166;--x:98;--y:290}.jari.kanan{--w:160;--x:556;--y:290}
+.tepi{--w:797;--x:0;--y:290;-webkit-mask:linear-gradient(#000 30%,transparent 60%);mask:linear-gradient(#000 30%,transparent 60%)}
+
+/* 1. Mengintip naik: tangan memegang kertas, mata muncul dan berhenti sejenak, lalu kepala naik */
+.buku{transition:translate .45s ease-out .05s}
+.jari{transform-origin:50% 7%;transition:transform .4s cubic-bezier(.25,1.2,.5,1) .3s}
+.tangan,.depan{transition:translate .9s cubic-bezier(.3,.7,.3,1)}
+.kepala-orang{transition:translate 2.1s cubic-bezier(.2,.7,.2,1) .6s;transition-timing-function:linear(0,.1 4%,.34 10%,.6 19%,.72 27%,.76 34%,.77 40%,.775 58%,.8 65%,.87 74%,.95 85%,.99 94%,1)}
+.sembunyi .kepala-orang{translate:0 101%;transition:translate .4s cubic-bezier(.5,0,.8,.6)}
+.sembunyi .jari{transform:scaleY(0);transition:transform .18s ease-in .2s}
+.sembunyi .buku{translate:0 100%;transition:translate .2s ease-in .34s}
+.sembunyi .tangan,.sembunyi .depan{translate:0 calc(var(--u)*6);transition:translate .4s ease-in .2s}
+
+/* 2. Napas: kepala naik-turun sangat halus */
+.wajah{animation:napas 5.2s ease-in-out infinite alternate}
+/* 3. Kedip dua mata: hanya saat kursor di atas foto (kelas .disapa dari js/app.js) */
+.disapa .pejam{animation:kedip 12s linear infinite}
+@keyframes napas{from{transform:translateY(-.7%)}to{transform:translateY(.7%)}}
+@keyframes kedip{0%{opacity:0}2.500%{opacity:0}3.167%,3.667%{opacity:1}4.750%{opacity:0}35.833%{opacity:0}36.500%,37.000%{opacity:1}38.083%{opacity:0}71.667%{opacity:0}72.333%,72.833%{opacity:1}73.917%{opacity:0}74.667%{opacity:0}75.333%,75.833%{opacity:1}76.917%{opacity:0}100%{opacity:0}}
+
+/* 4. Kertas: tepi atas dan tangan bergeser bersama, isi tulisan tetap diam */
+.tangan,.depan{transform-origin:50% 100%;animation:kertas 7.4s ease-in-out infinite alternate}
+@keyframes kertas{from{transform:translateY(calc(var(--u)*-1.3)) rotate(-.16deg)}to{transform:translateY(calc(var(--u)*1.1)) rotate(.16deg)}}
+
+/* 5. Kepala condong mengikuti kursor. Nilai --gx/--gy (-1 sampai 1) diisi js/app.js */
+.ikut{--gx:0;--gy:0;transform-origin:50% 100%;transform:translate(calc(var(--u)*var(--gx)*11),calc(var(--u)*(1 + var(--gy))*3)) rotate(calc(var(--gx)*1.3deg));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+
+/* Di luar layar animasi berhenti, supaya hemat baterai */
+.diam .orang *,.diam .orang,.diam .depan{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.orang *,.depan,.depan *{animation:none!important;transition:none!important;translate:none!important;transform:none!important}}
 .foto-bawah img{-webkit-mask:linear-gradient(transparent,#000 8%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 8%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-.papan{position:relative;background:var(--kertas);margin:calc(var(--u)*-122) calc(var(--u)*10) calc(var(--u)*-48) calc(var(--u)*19);padding:calc(var(--u)*112) clamp(20px,8cqw,84px) calc(var(--u)*30)}
-.papan section{position:relative;z-index:2}
+.papan{position:relative;z-index:1;background:var(--kertas);margin:calc(var(--u)*-122) calc(var(--u)*10) calc(var(--u)*-48) calc(var(--u)*19);padding:calc(var(--u)*76) clamp(20px,8cqw,84px) calc(var(--u)*50 + 14px)}
+.papan section{position:relative}
 .papan section+section{margin-top:84px}
 
-.kepala{position:relative;text-align:center;margin-bottom:44px;padding:20px 0}
-.kepala::before,.kepala::after{content:"";position:absolute;left:50%;width:84px;height:1px;background:#b9b9b9;transform:rotate(34deg)}
-.kepala::before{top:-14px;margin-left:-132px}
-.kepala::after{bottom:-6px;margin-left:58px}
+.kepala{position:relative;text-align:center;margin-bottom:40px}
 .kepala h1{font-size:clamp(40px,7cqw,56px);text-transform:uppercase}
 .kepala h2{font-size:clamp(34px,5cqw,42px);text-transform:uppercase}
 .kepala p{margin:10px auto 0;max-width:44ch;text-wrap:balance;font-size:15px;line-height:1.6;color:var(--redup)}
 
 .tentang{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:48px}
 .tentang p:last-child{margin:0}
-@media(min-width:641px){.tentang p{text-align:justify;hyphens:auto}}
+@media print,(min-width:641px){.tentang p,.profil p:not(.peran),.entri li,.entri p,.kompetensi li{text-align:justify;hyphens:auto}}
 .pintasan{display:flex;flex-direction:column;gap:30px;padding-top:8px}
 .pintasan a{text-align:center;text-decoration:none;font:700 21px/1.2 var(--judul)}
 .pintasan .ikon{width:36px;height:36px;stroke-width:1.5;margin:0 auto 6px;display:block}
@@ -58,18 +97,17 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
 .pintasan a:hover{text-decoration:underline}
 
 .karya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.karya li{position:relative;height:205px;background:#1b1b1b;overflow:hidden}
+.karya li{position:relative;height:215px;background:#1b1b1b;overflow:hidden}
 .karya li.lebar{grid-column:span 2}
-.karya .gambar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(.9);opacity:.68;transition:opacity .25s,filter .25s}
-.karya svg.gambar{filter:none}
-.karya li>div{position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 5%,rgba(0,0,0,.86) 74%)}
+.karya .gambar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.02);opacity:.86;transition:opacity .25s,filter .25s}
+.karya li>div{position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 22%,rgba(0,0,0,.78) 60%,rgba(0,0,0,.92))}
 .karya h3{color:#fff;font-size:27px}
 .karya p{margin:5px 0 0;color:#e6e6e6;font-size:14px;line-height:1.45}
 .karya a{color:inherit;text-decoration:none}
 .karya a::after{content:"";position:absolute;inset:0}
 .karya a:focus-visible{outline:0}
 .karya a:focus-visible::after{outline:3px solid var(--merah);outline-offset:-5px}
-.karya li:has(a):hover .gambar{filter:none;opacity:.8}
+.karya li:has(a):hover .gambar{filter:none;opacity:1}
 
 .kontak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
 .kontak h3{font-size:24px;margin-bottom:10px}
@@ -95,10 +133,10 @@ svg.ikon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;str
   html{scroll-padding-top:70px}
 }
 @media(max-width:640px){
-  .tentang,.kontak{grid-template-columns:minmax(0,1fr);gap:32px}
-  .pintasan{flex-direction:row;justify-content:space-around}
   .karya{grid-template-columns:minmax(0,1fr)}
   .karya li.lebar{grid-column:auto}
+  .tentang,.kontak{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pintasan{flex-direction:row;justify-content:space-around}
   .papan section+section{margin-top:64px}
 }
 
